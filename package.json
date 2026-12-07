@@ -67,7 +67,7 @@
     "jscpd": "4.0.5",
     "lint-staged": "16.2.7",
     "madge": "8.0.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "standard-version": "9.5.0"
   },
   "lint-staged": {
