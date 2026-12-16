@@ -4,15 +4,51 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
-    target-branch: 'develop'
+    cooldown:
+      default-days: 7
+      exclude:
+        - 'rudderlabs/*'
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      actions:
+        patterns:
+          - '*'
 
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'weekly'
-    target-branch: 'develop'
+    cooldown:
+      default-days: 7
+      exclude:
+        - '@rudderlabs/*'
+        - '@rudderstack/*'
     groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      babel:
+        applies-to: version-updates
+        patterns:
+          - '@babel/*'
+      eslint:
+        applies-to: version-updates
+        patterns:
+          - 'eslint'
+          - '@eslint/*'
+          - 'eslint-*'
+          - '@typescript-eslint/*'
+      commitlint:
+        applies-to: version-updates
+        patterns:
+          - 'commitlint'
+          - '@commitlint/*'
       npm-prod-deps:
+        applies-to: version-updates
         patterns:
           - '*'
         update-types:
@@ -20,6 +56,7 @@ updates:
           - 'patch'
         dependency-type: 'production'
       npm-dev-deps:
+        applies-to: version-updates
         patterns:
           - '*'
         dependency-type: 'development'
